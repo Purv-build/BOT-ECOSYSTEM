@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bot Ecosystem</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#020817;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+width:100%;
+height:95px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 50px;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+background:rgba(2,8,23,0.95);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(0,255,255,0.08);
+}
+
+.logo h1{
+font-size:52px;
+font-weight:bold;
+}
+
+.logo p{
+font-size:15px;
+color:#79f7ff;
+margin-top:3px;
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:20px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#00f7ff;
+}
+
+/* HERO */
+
+.hero{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:150px 60px 80px 60px;
+gap:90px;
+}
+
+/* LEFT SIDE */
+
+.left{
+width:42%;
+min-width:420px;
+}
+
+.left h2{
+font-size:72px;
+line-height:0.95;
+font-weight:bold;
+}
+
+.gradient{
+background:linear-gradient(90deg,#00ffbb,#00d9ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.line{
+width:120px;
+height:4px;
+background:#00f7ff;
+margin:30px 0;
+border-radius:20px;
+}
+
+.left p{
+font-size:20px;
+line-height:1.8;
+color:#d2d2d2;
+}
+
+/* GRID */
+
+.grid-section{
+width:58%;
+display:flex;
+justify-content:flex-end;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,220px);
+gap:28px;
+justify-content:center;
+align-items:center;
+}
+
+/* CARD */
+
+.card{
+width:220px;
+height:220px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,0.04);
+
+border:1px solid rgba(0,255,255,0.08);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:20px;
+
+transition:0.35s;
+
+backdrop-filter:blur(12px);
+
+text-decoration:none;
+color:white;
+
+box-shadow:0 0 25px rgba(0,255,255,0.05);
+
+overflow:hidden;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:rgba(0,255,255,0.25);
+box-shadow:0 0 35px rgba(0,255,255,0.14);
+}
+
+.card .icon{
+font-size:52px;
+margin-bottom:18px;
+}
+
+.card h3{
+font-size:22px;
+margin-bottom:10px;
+font-weight:bold;
+}
+
+.card p{
+font-size:15px;
+color:#d5d5d5;
+line-height:1.5;
+}
+
+/* CENTER CARD */
+
+.core{
+background:radial-gradient(circle at center,
+rgba(0,255,255,0.18),
+rgba(0,0,0,0.3));
+
+border:1px solid rgba(0,255,255,0.2);
+
+box-shadow:0 0 60px rgba(0,255,255,0.12);
+}
+
+.core h2{
+font-size:28px;
+line-height:1.1;
+font-weight:bold;
+text-align:center;
+}
+
+.core span{
+margin-top:14px;
+font-size:10px;
+letter-spacing:0.8px;
+color:#9effff;
+text-align:center;
+line-height:1.5;
+padding:0 12px;
+}
+
+/* TOP COLORS */
+
+.tap{
+border-top:3px solid #00d9ff;
+}
+
+.med{
+border-top:3px solid #59f3ff;
+}
+
+.chem{
+border-top:3px solid #d95fff;
+}
+
+.mind{
+border-top:3px solid #ff63f8;
+}
+
+.study{
+border-top:3px solid #4aa8ff;
+}
+
+.nutri{
+border-top:3px solid #b6ff43;
+}
+
+.swap{
+border-top:3px solid #57ff9d;
+}
+
+.skill{
+border-top:3px solid #ffb347;
+}
+
+/* SECTION */
+
+section{
+padding:120px 90px;
+}
+
+.section-title{
+font-size:60px;
+margin-bottom:30px;
+}
+
+.section-text{
+font-size:20px;
+line-height:2;
+color:#d4d4d4;
+max-width:1100px;
+}
+
+/* FUTURE */
+
+.future-grid{
+margin-top:50px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:28px;
+}
+
+.future-card{
+padding:35px;
+border-radius:28px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(0,255,255,0.08);
+
+backdrop-filter:blur(12px);
+transition:0.3s;
+
+text-decoration:none;
+color:white;
+
+display:flex;
+flex-direction:column;
+justify-content:flex-start;
+
+height:100%;
+}
+
+.future-card:hover{
+transform:translateY(-6px);
+border-color:rgba(0,255,255,0.25);
+}
+
+.future-card h3{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.future-card p{
+font-size:17px;
+line-height:1.7;
+color:#d4d4d4;
+}
+
+/* ABOUT */
+
+.about-box{
+margin-top:40px;
+padding:50px;
+border-radius:35px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(0,255,255,0.08);
+}
+
+.contact{
+margin-top:35px;
+font-size:22px;
+color:#7effff;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+font-size:16px;
+color:#9adede;
+border-top:1px solid rgba(0,255,255,0.08);
+}
+
+/* MOBILE */
+
+@media(max-width:1200px){
+
+.hero{
+flex-direction:column;
+padding-top:150px;
+}
+
+.left{
+width:100%;
+text-align:center;
+min-width:unset;
+}
+
+.left h2{
+font-size:58px;
+}
+
+.line{
+margin:auto;
+margin-top:25px;
+margin-bottom:25px;
+}
+
+.grid-section{
+width:100%;
+margin-top:40px;
+justify-content:center;
+}
+
+.grid{
+grid-template-columns:repeat(2,220px);
+}
+
+.logo h1{
+font-size:38px;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+@media(max-width:700px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.left h2{
+font-size:48px;
+}
+
+.section-title{
+font-size:42px;
+}
+
+.card{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+<h1>BOT ECOSYSTEM</h1>
+<p>Awareness. Prevention. Responsibility.</p>
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#bots">Bots</a>
+<a href="#future">Future Projects</a>
+<a href="#vision">Vision</a>
+<a href="#about">About</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="left">
+
+<h2>
+AWARENESS<br>
+POWERED<br>
+<span class="gradient">FUTURE.</span>
+</h2>
+
+<div class="line"></div>
+
+<p>
+The Bot Ecosystem is a network of awareness-driven bots designed to guide better decisions through prevention, sustainability, health literacy, responsibility, and learning.
+</p>
+
+</div>
+
+<!-- GRID -->
+
+<div class="grid-section" id="bots">
+
+<div class="grid">
+
+<a class="card tap" href="https://purv-build.github.io/TAPBOT/">
+<div class="icon">💧</div>
+<h3>TapBot</h3>
+<p>Water Awareness</p>
+</a>
+
+<a class="card med" href="https://purv-build.github.io/MEDBOT/">
+<div class="icon">💊</div>
+<h3>MedBot</h3>
+<p>Medicine Literacy</p>
+</a>
+
+<a class="card chem" href="https://purv-build.github.io/ChemBot/">
+<div class="icon">🧪</div>
+<h3>ChemBot</h3>
+<p>Chemical Safety</p>
+</a>
+
+<a class="card mind" href="https://purv-build.github.io/MindBot/">
+<div class="icon">🧠</div>
+<h3>MindBot</h3>
+<p>Thought Awareness</p>
+</a>
+
+<div class="card core">
+<h2>BOT<br>ECOSYSTEM</h2>
+<span>Awareness • Prevention • Responsibility</span>
+</div>
+
+<a class="card study" href="https://purv-build.github.io/StudyBot/">
+<div class="icon">📘</div>
+<h3>StudyBot</h3>
+<p>Learning Awareness</p>
+</a>
+
+<a class="card nutri" href="https://purv-build.github.io/NutriBot/">
+<div class="icon">🍏</div>
+<h3>NutriBot</h3>
+<p>Nutrition Awareness</p>
+</a>
+
+<a class="card swap" href="https://purv-build.github.io/SwapBot/">
+<div class="icon">♻️</div>
+<h3>SwapBot</h3>
+<p>Resource Reuse</p>
+</a>
+
+<a class="card skill" href="https://purv-build.github.io/SkillBot/">
+<div class="icon">🚀</div>
+<h3>SkillBot</h3>
+<p>Skill Discovery</p>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section id="future">
+
+<h2 class="section-title">
+<span class="gradient">Future Projects</span>
+</h2>
+
+<div class="future-grid">
+
+<a class="future-card" href="https://purv-build.github.io/PowerBot/" target="_blank">
+
+<h3>⚡ PowerBot</h3>
+
+<p>
+Promotes energy awareness and responsible electricity usage.
+</p>
+
+</a>
+
+
+<a class="future-card" href="https://purv-build.github.io/FoodBot/" target="_blank">
+
+<h3>🍽 FoodBot</h3>
+
+<p>
+Encourages mindful food consumption and reduces food wastage.
+</p>
+
+</a>
+
+
+<a class="future-card" href="https://purv-build.github.io/WasteBot/" target="_blank">
+
+<h3>🗑 WasteBot</h3>
+
+<p>
+Builds awareness about waste segregation and recycling.
+</p>
+
+</a>
+
+
+<a class="future-card" href="https://purv-build.github.io/movebot/" target="_blank">
+
+<h3>🚶 MoveBot</h3>
+
+<p>
+Encourages sustainable and healthier movement choices.
+</p>
+
+</a>
+
+</div>
+
+<p class="section-text">
+The future expansion of Bot Ecosystem focuses on creating more awareness-driven systems that combine intelligent technology with practical real-world interactions. These future bots will continue the ecosystem’s core philosophy of prevention, responsibility, sustainability, and human-centered guidance.
+
+In the future, the ecosystem can evolve beyond simple interfaces and include technologies such as QR systems, camera-based recognition, smart scanning, and interactive awareness tools.
+</p>
+
+</section>
+
+<!-- VISION -->
+
+<section id="vision">
+
+<h2 class="section-title">
+<span class="gradient">Vision</span>
+</h2>
+
+<p class="section-text">
+The vision of Bot Ecosystem is to create a connected network of ethical, awareness-driven technology systems that help people make smarter, safer, and more responsible everyday decisions. Instead of replacing human thinking, the ecosystem aims to strengthen human awareness through guidance, prevention, education, and conscious technology.
+Each bot within the ecosystem focuses on a different real-world area such as water conservation, medicine literacy, chemical safety, nutrition awareness, learning habits, sustainability, and skill development. Together, these systems work toward one shared goal:
+creating a future where technology supports human responsibility rather than dependency.
+Bot Ecosystem believes that small moments of awareness can prevent larger future problems. Through simple, accessible, and human-centered digital systems, the ecosystem aims to encourage prevention before harm, awareness before reaction, and responsibility before convenience.
+The long-term vision is to continuously expand the ecosystem into multiple domains that positively impact health, sustainability, education, safety, and everyday life while maintaining ethical and meaningful innovation at its core.
+</p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">
+<span class="gradient">About Bot Ecosystem</span>
+</h2>
+
+<div class="about-box">
+
+<p class="section-text">
+Bot Ecosystem is a connected network of awareness-driven bots designed to help people make smarter, safer, and more responsible everyday decisions. Each bot within the ecosystem focuses on a specific real-world area such as water awareness, medicine literacy, chemical safety, nutrition, learning, sustainability, and skill development.
+
+The ecosystem is built on the belief that technology should not simply automate actions, but also improve human awareness and understanding. Instead of replacing human thinking, Bot Ecosystem aims to guide people through prevention, education, and conscious decision-making.
+
+Every bot in the ecosystem follows one shared philosophy:
+
+Awareness before harm. Prevention before reaction. Responsibility before convenience.
+
+The ecosystem combines technology, education, and ethical innovation to create systems that are simple, accessible, and meaningful in daily life. Future expansions of Bot Ecosystem may include QR-based systems, camera-assisted awareness tools, intelligent recognition systems, and interactive learning technologies to make awareness more practical and connected to the real world.
+</p>
+
+<p class="section-text" style="margin-top:30px;">
+Created by Purv, Bot Ecosystem represents a long-term vision of building human-centered technology that positively impacts health, sustainability, education, safety, and everyday life through responsible innovation.
+</p>
+
+<div class="contact">
+📧 purv028@gmail.com
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+BOT ECOSYSTEM • Awareness Before Harm
+</footer>
+
+</body>
+
+</html>
